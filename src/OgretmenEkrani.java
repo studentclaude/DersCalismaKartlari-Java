@@ -12,6 +12,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import java.nio.file.AccessDeniedException;
 
 // Öğretmen ekranı: ders seçme, yeni ders ekleme, kart ekleme / düzenleme / silme.
 // Her değişiklikten sonra veriler otomatik olarak dosyaya kaydedilir.
@@ -200,6 +201,11 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
         try {
             veriDeposu.kaydet();
             durumEtiketi.setText(mesaj + " (Dosyaya kaydedildi)");
+        } catch (AccessDeniedException ex) {
+            durumEtiketi.setText("Dosyaya kaydedilemedi!");
+            JOptionPane.showMessageDialog(anaPanel,
+                    "kartlar.txt dosyasına yazma izni yok.\nDeğişiklikler yalnızca uygulama açıkken geçerli olacak.",
+                    "Hata", JOptionPane.ERROR_MESSAGE);
         } catch (IOException ex) {
             durumEtiketi.setText("Dosyaya kaydedilemedi!");
             JOptionPane.showMessageDialog(anaPanel,

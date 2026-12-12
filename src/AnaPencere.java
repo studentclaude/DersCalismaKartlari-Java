@@ -19,8 +19,8 @@ public class AnaPencere {
 
     private final JFrame pencere;
     private final VeriDeposu veriDeposu;
-    private final boolean veriDosyasiOkundu;
-    private final boolean kullaniciDosyasiOkundu;
+    private final String veriHatasi;       // null ise dosya sorunsuz okundu
+    private final String kullaniciHatasi;
     private Kullanici aktifKullanici; // giriş yapan hesap (çıkışta null)
 
     private final GirisEkrani girisEkrani;
@@ -32,8 +32,8 @@ public class AnaPencere {
     public AnaPencere() {
         // Önce kayıtlı dersler ve kartlar dosyadan yüklenir
         veriDeposu = new VeriDeposu();
-        veriDosyasiOkundu = veriDeposu.yukle();
-        kullaniciDosyasiOkundu = veriDeposu.kullanicilariYukle();
+        veriHatasi = veriDeposu.yukle();
+        kullaniciHatasi = veriDeposu.kullanicilariYukle();
 
         girisEkrani = new GirisEkrani(this, veriDeposu);
         ogretmenEkrani = new OgretmenEkrani(this, veriDeposu);
@@ -56,16 +56,13 @@ public class AnaPencere {
 
     public void goster() {
         pencere.setVisible(true);
-        if (!veriDosyasiOkundu) {
-            JOptionPane.showMessageDialog(pencere,
-                    "Veri dosyası (kartlar.txt) okunamadı. Varsayılan dersler yüklendi.\n"
-                            + "Eski dosyanın yedeği kartlar.txt.yedek adıyla saklandı.",
+        // Dosyalar okunamadıysa uygulama varsayılan verilerle açılır ve kullanıcı uyarılır
+        if (veriHatasi != null) {
+            JOptionPane.showMessageDialog(pencere, veriHatasi + "\nVarsayılan dersler yüklendi.",
                     "Uyarı", JOptionPane.WARNING_MESSAGE);
         }
-        if (!kullaniciDosyasiOkundu) {
-            JOptionPane.showMessageDialog(pencere,
-                    "Kullanıcı dosyası (kullanicilar.txt) okunamadı.\n"
-                            + "Örnek hesaplarla giriş yapabilirsiniz.",
+        if (kullaniciHatasi != null) {
+            JOptionPane.showMessageDialog(pencere, kullaniciHatasi + "\nÖrnek hesaplarla giriş yapabilirsiniz.",
                     "Uyarı", JOptionPane.WARNING_MESSAGE);
         }
     }

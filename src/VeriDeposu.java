@@ -1,7 +1,10 @@
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AccessDeniedException;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
@@ -57,23 +60,27 @@ public class VeriDeposu {
         return yeniDers;
     }
 
-    // Dosyadan okur. Dosya yoksa ya da okunamıyorsa uygulama çökmez, varsayılan dersler yüklenir.
-    // Dosya okunamadıysa false döner (dosya yoksa sorun sayılmaz).
-    public boolean yukle() {
+    // kartlar.txt dosyasını okur. Uygulama hiçbir durumda çökmez:
+    // dosya yoksa ya da okunamazsa varsayılan dersler yüklenir.
+    // Sorun yoksa null, okuma hatası olduysa kullanıcıya gösterilecek mesajı döndürür.
+    public String yukle() {
         dersler.clear();
-        boolean sorunYok = true;
+        String hataMesaji = null;
 
-        if (Files.exists(dosyaYolu)) {
-            try {
-                List<String> satirlar = Files.readAllLines(dosyaYolu, StandardCharsets.UTF_8);
-                for (String satir : satirlar) {
-                    satiriIsle(satir);
-                }
-            } catch (IOException | RuntimeException e) {
-                sorunYok = false;
-                dersler.clear();
-                bozukDosyayiYedekle();
+        try {
+            for (String satir : satirlariOku(dosyaYolu)) {
+                satiriIsle(satir);
             }
+        } catch (NoSuchFileException e) {
+            // İlk çalıştırma: dosya henüz yok, bu bir hata sayılmaz
+        } catch (AccessDeniedException e) {
+            hataMesaji = "kartlar.txt dosyasını okuma izni yok.";
+            dersler.clear();
+        } catch (IOException e) {
+            hataMesaji = "kartlar.txt okunamadı (dosya bozuk ya da UTF-8 değil).\n"
+                    + "Eski dosyanın yedeği kartlar.txt.yedek adıyla saklandı.";
+            dersler.clear();
+            bozukDosyayiYedekle();
         }
 
         if (dersler.isEmpty()) {
@@ -81,7 +88,20 @@ public class VeriDeposu {
                 dersler.add(new Ders(ad));
             }
         }
-        return sorunYok;
+        return hataMesaji;
+    }
+
+    // Dosyanın tüm satırlarını UTF-8 olarak okur.
+    // try-with-resources: okuyucu, hata olsa bile blok sonunda otomatik kapatılır.
+    private List<String> satirlariOku(Path dosya) throws IOException {
+        ArrayList<String> satirlar = new ArrayList<>();
+        try (BufferedReader okuyucu = Files.newBufferedReader(dosya, StandardCharsets.UTF_8)) {
+            String satir;
+            while ((satir = okuyucu.readLine()) != null) {
+                satirlar.add(satir);
+            }
+        }
+        return satirlar;
     }
 
     // Tüm dersleri ve kartları dosyaya yazar. Önce geçici dosyaya yazılır, sonra asıl dosyanın üzerine taşınır.
@@ -99,8 +119,17 @@ public class VeriDeposu {
         }
 
         Path gecici = Paths.get(dosyaYolu.toString() + ".tmp");
-        Files.write(gecici, satirlar, StandardCharsets.UTF_8);
-        Files.move(gecici, dosyaYolu, StandardCopyOption.REPLACE_EXISTING);
+        try {
+            Files.write(gecici, satirlar, StandardCharsets.UTF_8);
+            Files.move(gecici, dosyaYolu, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            // Yazma yarıda kalırsa geçici dosya ortada kalmasın
+            try {
+                Files.deleteIfExists(gecici);
+            } catch (IOException e) {
+                // Silinemezse bir sonraki kayıtta üzerine yazılır
+            }
+        }
     }
 
     // Dosyadaki tek bir satırı yorumlar; bozuk satırlar sessizce atlanır.
@@ -161,32 +190,35 @@ public class VeriDeposu {
     // ---- Kullanıcı hesapları ----
 
     // kullanicilar.txt dosyasını okur. Satır biçimi: kullaniciAdi <TAB> sifre <TAB> rol
-    // Dosya yoksa örnek hesaplarla oluşturulur. Dosya okunamadıysa false döner
-    // (bu durumda da örnek hesaplarla giriş yapılabilir, uygulama kilitlenmez).
-    public boolean kullanicilariYukle() {
+    // Dosya yoksa örnek hesaplarla oluşturulur. Okunamazsa örnek hesaplarla giriş yapılabilir.
+    // Sorun yoksa null, okuma hatası olduysa kullanıcıya gösterilecek mesajı döndürür.
+    public String kullanicilariYukle() {
         kullanicilar.clear();
-        boolean sorunYok = true;
+        String hataMesaji = null;
+        boolean dosyaYok = false;
 
-        if (Files.exists(kullaniciDosyasi)) {
-            try {
-                List<String> satirlar = Files.readAllLines(kullaniciDosyasi, StandardCharsets.UTF_8);
-                for (String satir : satirlar) {
-                    kullaniciSatiriniIsle(satir);
-                }
-            } catch (IOException | RuntimeException e) {
-                sorunYok = false;
-                kullanicilar.clear();
+        try {
+            for (String satir : satirlariOku(kullaniciDosyasi)) {
+                kullaniciSatiriniIsle(satir);
             }
+        } catch (NoSuchFileException e) {
+            dosyaYok = true;
+        } catch (AccessDeniedException e) {
+            hataMesaji = "kullanicilar.txt dosyasını okuma izni yok.";
+            kullanicilar.clear();
+        } catch (IOException e) {
+            hataMesaji = "kullanicilar.txt okunamadı (dosya bozuk ya da UTF-8 değil).";
+            kullanicilar.clear();
         }
 
         if (kullanicilar.isEmpty()) {
             kullanicilar.add(new Kullanici("ogretmen", "1234", Kullanici.OGRETMEN));
             kullanicilar.add(new Kullanici("ogrenci", "1234", Kullanici.OGRENCI));
-            if (sorunYok && !Files.exists(kullaniciDosyasi)) {
+            if (dosyaYok) {
                 ornekKullaniciDosyasiOlustur();
             }
         }
-        return sorunYok;
+        return hataMesaji;
     }
 
     // Kullanıcı adı ve şifre doğruysa hesabı, değilse null döndürür.
