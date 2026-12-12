@@ -39,7 +39,7 @@ public class AnaPencere {
         ogretmenEkrani = new OgretmenEkrani(this, veriDeposu);
         ogrenciEkrani = new OgrenciEkrani(this, veriDeposu);
         oyunEkrani = new OyunEkrani(this);
-        sonucEkrani = new SonucEkrani(this);
+        sonucEkrani = new SonucEkrani(this, veriDeposu);
 
         anaPanel.add(girisEkrani.getAnaPanel(), GIRIS);
         anaPanel.add(ogretmenEkrani.getAnaPanel(), OGRETMEN);

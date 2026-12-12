@@ -1,3 +1,4 @@
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -140,6 +141,20 @@ public class VeriDeposu {
             Files.copy(dosyaYolu, yedek, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             // Yedek alınamazsa yapılacak bir şey yok; uygulama çalışmaya devam eder.
+        }
+    }
+
+    // ---- Dışa aktarma ----
+
+    // Verilen metni UTF-8 olarak dosyaya yazar (sonuç raporu için).
+    // try-with-resources: blok bitince yazıcı hata olsa bile otomatik kapatılır.
+    // Hatalar (AccessDeniedException, NoSuchFileException, IOException) çağırana iletilir.
+    public void metinDosyasinaYaz(Path dosya, String metin) throws IOException {
+        try (BufferedWriter yazici = Files.newBufferedWriter(dosya, StandardCharsets.UTF_8)) {
+            for (String satir : metin.split("\n")) {
+                yazici.write(satir);
+                yazici.newLine();
+            }
         }
     }
 
