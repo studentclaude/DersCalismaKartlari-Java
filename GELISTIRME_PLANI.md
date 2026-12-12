@@ -26,7 +26,7 @@ Esas alınan kaynak: `Taka-source14/DersCalismaKartlari---Java-Projesi`, `main` 
 | JTable sıralama + RowFilter ile arama | Derste örnek | Yok | 4 |
 | JList, JMenuBar, SwingWorker, NumberFormatException | Derste örnek | Yok | Eklenmeyecek (gerek yok / JMenuBar paletten eklenemiyor) |
 
-## Aşamalar (her biri ayrı commit)
+## Aşamalar (her biri ayrı commit) — hepsi tamamlandı, ayrıntı: PROJECT_STATUS.md
 
 1. **Giriş ekranı:** kitap simgesi, `JTextField` kullanıcı adı, `JPasswordField` şifre, Giriş düğmesi.
    Hesaplar `kullanicilar.txt` (ogretmen/1234, ogrenci/1234); rol hesaptan belirlenir. Ekranlarda "Çıkış Yap".

@@ -35,3 +35,7 @@ bin/
 
 # Derlenmis Java dosyalari
 *.class
+# Uygulamanin calisirken olusturdugu gecici / yedek dosyalar
+*.tmp
+*.yedek
+sonuc_*.txt
