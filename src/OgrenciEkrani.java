@@ -30,7 +30,7 @@ public class OgrenciEkrani implements ActionListener {
     private JButton oturumuBitirButonu;
     private JButton yeniOturumButonu;
     private JButton zorluOyunButonu;
-    private JButton anaMenuButonu;
+    private JButton cikisButonu;
 
     private final AnaPencere pencere;
     private final VeriDeposu veriDeposu;
@@ -60,7 +60,7 @@ public class OgrenciEkrani implements ActionListener {
         oturumuBitirButonu.addActionListener(this);
         yeniOturumButonu.addActionListener(this);
         zorluOyunButonu.addActionListener(this);
-        anaMenuButonu.addActionListener(this);
+        cikisButonu.addActionListener(this);
     }
 
     public JPanel getAnaPanel() {
@@ -108,8 +108,8 @@ public class OgrenciEkrani implements ActionListener {
             oturumuBitir();
         } else if (kaynak == zorluOyunButonu) {
             zorluOyunuBaslat();
-        } else if (kaynak == anaMenuButonu) {
-            pencere.girisEkraniniAc();
+        } else if (kaynak == cikisButonu) {
+            pencere.cikisYap();
         }
     }
 

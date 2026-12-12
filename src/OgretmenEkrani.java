@@ -29,7 +29,7 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
     private JButton kartGuncelleButonu;
     private JButton kartSilButonu;
     private JButton formuTemizleButonu;
-    private JButton anaMenuButonu;
+    private JButton cikisButonu;
     private JLabel durumEtiketi;
 
     private final AnaPencere pencere;
@@ -61,7 +61,7 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
         kartGuncelleButonu.addActionListener(this);
         kartSilButonu.addActionListener(this);
         formuTemizleButonu.addActionListener(this);
-        anaMenuButonu.addActionListener(this);
+        cikisButonu.addActionListener(this);
     }
 
     public JPanel getAnaPanel() {
@@ -95,8 +95,8 @@ public class OgretmenEkrani implements ActionListener, ListSelectionListener {
             kartSil();
         } else if (kaynak == formuTemizleButonu) {
             formuTemizle();
-        } else if (kaynak == anaMenuButonu) {
-            pencere.girisEkraniniAc();
+        } else if (kaynak == cikisButonu) {
+            pencere.cikisYap();
         }
     }
 

@@ -97,11 +97,11 @@
               <text value="Tekrar"/>
             </properties>
           </component>
-          <component id="22405f52" class="javax.swing.JButton" binding="anaMenuButonu">
+          <component id="22405f52" class="javax.swing.JButton" binding="ogrenciEkraninaDonButonu">
             <constraints/>
             <properties>
 
-              <text value="Ana Menü"/>
+              <text value="Öğrenci Ekranına Dön"/>
             </properties>
           </component>
         </children>

@@ -23,7 +23,7 @@ public class OyunEkrani implements ActionListener {
     private JLabel dogruEtiketi;
     private JLabel yanlisEtiketi;
     private JButton gonderButonu;
-    private JButton anaMenuButonu;
+    private JButton oyundanCikButonu;
 
     private static final int SURE_SANIYE = 30;
 
@@ -44,7 +44,7 @@ public class OyunEkrani implements ActionListener {
 
         gonderButonu.addActionListener(this);
         cevapGirisAlani.addActionListener(this); // Enter tuşu
-        anaMenuButonu.addActionListener(this);
+        oyundanCikButonu.addActionListener(this);
     }
 
     public JPanel getAnaPanel() {
@@ -74,9 +74,9 @@ public class OyunEkrani implements ActionListener {
             } else {
                 sonrakiAdim();
             }
-        } else if (kaynak == anaMenuButonu) {
+        } else if (kaynak == oyundanCikButonu) {
             zamanlayici.stop();
-            pencere.girisEkraniniAc();
+            pencere.ogrenciEkraniniAc();
         }
     }
 

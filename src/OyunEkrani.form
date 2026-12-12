@@ -166,11 +166,11 @@
                   <text value="Cevabı Gönder"/>
                 </properties>
               </component>
-              <component id="93056607" class="javax.swing.JButton" binding="anaMenuButonu">
+              <component id="93056607" class="javax.swing.JButton" binding="oyundanCikButonu">
                 <constraints/>
                 <properties>
 
-                  <text value="Ana Menü"/>
+                  <text value="Oyundan Çık"/>
                 </properties>
               </component>
             </children>

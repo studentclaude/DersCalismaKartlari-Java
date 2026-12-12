@@ -153,11 +153,11 @@
                   <text value="Temizle"/>
                 </properties>
               </component>
-              <component id="f28a2aa8" class="javax.swing.JButton" binding="anaMenuButonu">
+              <component id="f28a2aa8" class="javax.swing.JButton" binding="cikisButonu">
                 <constraints/>
                 <properties>
 
-                  <text value="Ana Menü"/>
+                  <text value="Çıkış Yap"/>
                 </properties>
               </component>
             </children>

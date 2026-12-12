@@ -12,45 +12,93 @@
       <component id="b5aff84e" class="javax.swing.JLabel">
         <constraints border-constraint="North"/>
         <properties>
-
           <horizontalAlignment value="0"/>
           <text value="Ders Çalışma Kartları"/>
         </properties>
       </component>
-      <grid id="c28511fc" layout-manager="GridLayoutManager" row-count="3" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="0" vgap="10">
-        <margin top="120" left="250" bottom="120" right="250"/>
+      <grid id="c28511fc" layout-manager="GridLayoutManager" row-count="8" column-count="2" same-size-horizontally="false" same-size-vertically="false" hgap="10" vgap="10">
+        <margin top="10" left="250" bottom="10" right="250"/>
         <constraints border-constraint="Center"/>
         <properties/>
         <border type="none"/>
         <children>
+          <vspacer id="2b8f4a61">
+            <constraints>
+              <grid row="0" column="0" row-span="1" col-span="2" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false"/>
+            </constraints>
+          </vspacer>
+          <component id="3e7b1c20" class="javax.swing.JLabel">
+            <constraints>
+              <grid row="1" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <icon value="kitap.png"/>
+              <text value=""/>
+            </properties>
+          </component>
           <component id="db33d79b" class="javax.swing.JLabel">
             <constraints>
-              <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+              <grid row="2" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
-
               <horizontalAlignment value="0"/>
-              <text value="Kullanıcı türü seçiniz"/>
+              <text value="Lütfen kullanıcı adı ve şifrenizi giriniz"/>
             </properties>
           </component>
-          <component id="cd0ccd31" class="javax.swing.JButton" binding="ogrenciGirisButonu">
+          <component id="5a91e0c4" class="javax.swing.JLabel">
             <constraints>
-              <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+              <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
-
-              <text value="Öğrenci Girişi"/>
+              <text value="Kullanıcı adı:"/>
             </properties>
           </component>
-          <component id="56a86680" class="javax.swing.JButton" binding="ogretmenGirisButonu">
+          <component id="b0d2f6a1" class="javax.swing.JTextField" binding="kullaniciAdiAlani">
             <constraints>
-              <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+              <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                <preferred-size width="150" height="-1"/>
+              </grid>
+            </constraints>
+            <properties/>
+          </component>
+          <component id="7c4e9d12" class="javax.swing.JLabel">
+            <constraints>
+              <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
-
-              <text value="Öğretmen Girişi"/>
+              <text value="Şifre:"/>
             </properties>
           </component>
+          <component id="e81f3a55" class="javax.swing.JPasswordField" binding="sifreAlani">
+            <constraints>
+              <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                <preferred-size width="150" height="-1"/>
+              </grid>
+            </constraints>
+            <properties/>
+          </component>
+          <component id="cd0ccd31" class="javax.swing.JButton" binding="girisButonu">
+            <constraints>
+              <grid row="5" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <text value="Giriş Yap"/>
+            </properties>
+          </component>
+          <component id="56a86680" class="javax.swing.JLabel">
+            <constraints>
+              <grid row="6" column="0" row-span="1" col-span="2" vsize-policy="0" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <horizontalAlignment value="0"/>
+              <text value="Örnek hesaplar: ogretmen / 1234 - ogrenci / 1234"/>
+            </properties>
+          </component>
+          <vspacer id="9d2c7e10">
+            <constraints>
+              <grid row="7" column="0" row-span="1" col-span="2" vsize-policy="6" hsize-policy="1" anchor="0" fill="2" indent="0" use-parent-layout="false"/>
+            </constraints>
+          </vspacer>
         </children>
       </grid>
     </children>

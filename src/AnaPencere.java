@@ -20,6 +20,8 @@ public class AnaPencere {
     private final JFrame pencere;
     private final VeriDeposu veriDeposu;
     private final boolean veriDosyasiOkundu;
+    private final boolean kullaniciDosyasiOkundu;
+    private Kullanici aktifKullanici; // giriş yapan hesap (çıkışta null)
 
     private final GirisEkrani girisEkrani;
     private final OgretmenEkrani ogretmenEkrani;
@@ -31,8 +33,9 @@ public class AnaPencere {
         // Önce kayıtlı dersler ve kartlar dosyadan yüklenir
         veriDeposu = new VeriDeposu();
         veriDosyasiOkundu = veriDeposu.yukle();
+        kullaniciDosyasiOkundu = veriDeposu.kullanicilariYukle();
 
-        girisEkrani = new GirisEkrani(this);
+        girisEkrani = new GirisEkrani(this, veriDeposu);
         ogretmenEkrani = new OgretmenEkrani(this, veriDeposu);
         ogrenciEkrani = new OgrenciEkrani(this, veriDeposu);
         oyunEkrani = new OyunEkrani(this);
@@ -59,9 +62,33 @@ public class AnaPencere {
                             + "Eski dosyanın yedeği kartlar.txt.yedek adıyla saklandı.",
                     "Uyarı", JOptionPane.WARNING_MESSAGE);
         }
+        if (!kullaniciDosyasiOkundu) {
+            JOptionPane.showMessageDialog(pencere,
+                    "Kullanıcı dosyası (kullanicilar.txt) okunamadı.\n"
+                            + "Örnek hesaplarla giriş yapabilirsiniz.",
+                    "Uyarı", JOptionPane.WARNING_MESSAGE);
+        }
     }
 
-    public void girisEkraniniAc() {
+    public Kullanici getAktifKullanici() {
+        return aktifKullanici;
+    }
+
+    // Giriş başarılıysa rolüne göre öğretmen ya da öğrenci ekranı açılır
+    public void girisYapildi(Kullanici kullanici) {
+        aktifKullanici = kullanici;
+        pencere.setTitle("Ders Çalışma Kartları - " + kullanici.getKullaniciAdi());
+        if (kullanici.ogretmenMi()) {
+            ogretmenEkraniniAc();
+        } else {
+            ogrenciEkraniniAc();
+        }
+    }
+
+    public void cikisYap() {
+        aktifKullanici = null;
+        pencere.setTitle("Ders Çalışma Kartları");
+        girisEkrani.ekranAcildi();
         ekraniGoster(GIRIS);
     }
 

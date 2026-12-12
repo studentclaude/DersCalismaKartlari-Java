@@ -1,0 +1,4 @@
+# Ders Çalışma Kartları - kullanıcı hesapları (UTF-8). Alanlar TAB ile ayrılır.
+# Eğitim amaçlı örnek hesaplardır. Biçim: kullaniciAdi<TAB>sifre<TAB>rol (OGRETMEN / OGRENCI)
+ogretmen	1234	OGRETMEN
+ogrenci	1234	OGRENCI

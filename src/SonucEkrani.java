@@ -17,7 +17,7 @@ public class SonucEkrani implements ActionListener {
     private JLabel bosEtiketi;
     private JLabel basariEtiketi;
     private JButton tekrarButonu;
-    private JButton anaMenuButonu;
+    private JButton ogrenciEkraninaDonButonu;
 
     private final AnaPencere pencere;
     private Ders ders;
@@ -26,7 +26,7 @@ public class SonucEkrani implements ActionListener {
     public SonucEkrani(AnaPencere pencere) {
         this.pencere = pencere;
         tekrarButonu.addActionListener(this);
-        anaMenuButonu.addActionListener(this);
+        ogrenciEkraninaDonButonu.addActionListener(this);
     }
 
     public JPanel getAnaPanel() {
@@ -65,8 +65,8 @@ public class SonucEkrani implements ActionListener {
             } else {
                 pencere.ogrenciEkraniniAc();
             }
-        } else if (kaynak == anaMenuButonu) {
-            pencere.girisEkraniniAc();
+        } else if (kaynak == ogrenciEkraninaDonButonu) {
+            pencere.ogrenciEkraniniAc();
         }
     }
 }
