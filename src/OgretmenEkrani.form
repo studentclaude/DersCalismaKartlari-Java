@@ -54,6 +54,19 @@
                   <text value=" "/>
                 </properties>
               </component>
+              <component id="4c2a9e7f" class="javax.swing.JLabel">
+                <constraints/>
+                <properties>
+                  <text value="Ara:"/>
+                </properties>
+              </component>
+              <component id="a35d01b8" class="javax.swing.JTextField" binding="aramaAlani">
+                <constraints/>
+                <properties>
+                  <columns value="15"/>
+                  <toolTipText value="Soru veya cevapta geçen bir kelime yazınız"/>
+                </properties>
+              </component>
             </children>
           </grid>
         </children>
